@@ -2,7 +2,7 @@ name: 刷步数
 
 on:
   schedule:
-    - cron: '29 10,12,14 * * *'
+    - cron: '29 0,2,4 * * *'
   workflow_dispatch:
 
 jobs:
@@ -39,3 +39,4 @@ jobs:
           git add .
           git commit -m "persist tokens trigger by ${{ github.event_name }}"
           git push origin master
+
