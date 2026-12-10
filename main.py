@@ -304,14 +304,15 @@ if __name__ == "__main__":
     if "CONFIG" in os.environ:
         try:
             config = dict(json.loads(os.environ.get("CONFIG")))
-        # allow env override of step range without touching the CONFIG secret
-        for _k in ("MIN_STEP", "MAX_STEP"):
-            if os.environ.get(_k):
-                config[_k] = os.environ[_k]
         except:
             print("CONFIG格式不正确，请检查Secret配置，请严格按照JSON格式：使用双引号包裹字段和值，逗号不能多也不能少")
             traceback.print_exc()
             exit(1)
+
+        # allow env override of step range without touching the CONFIG secret
+        for _k in ("MIN_STEP", "MAX_STEP"):
+            if os.environ.get(_k):
+                config[_k] = os.environ[_k]
     elif "USER" in os.environ and "PWD" in os.environ:
         config = {
             "USER": os.environ.get("USER"),
