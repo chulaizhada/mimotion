@@ -2,6 +2,10 @@ name: 刷步数
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * *"    # 北京时间 12:00
+    - cron: "0 10 * * *"   # 北京时间 18:00
+    - cron: "0 12 * * *"   # 北京时间 20:00
 
 jobs:
   build:

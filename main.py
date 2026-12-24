@@ -27,16 +27,21 @@ def get_int_value_default(_config: dict, _key, default):
     return int(_config.get(_key))
 
 
-# 获取当前时间对应的最大和最小步数
+# 获取当前时间对应的步数：每日目标 55000~65000（按日期固定随机种子），
+# 一天三次运行按比例递增：12点档 1/3、18点档 2/3、20点档满额。
 def get_min_max_by_time(hour=None, minute=None):
     if hour is None:
         hour = time_bj.hour
-    if minute is None:
-        minute = time_bj.minute
-    time_rate = min((hour * 60 + minute) / (22 * 60), 1)
-    min_step = get_int_value_default(config, 'MIN_STEP', 18000)
-    max_step = get_int_value_default(config, 'MAX_STEP', 25000)
-    return int(time_rate * min_step), int(time_rate * max_step)
+    day_seed = int(time.strftime('%Y%m%d'))
+    target = random.Random(day_seed).randint(55000, 65000)
+    if hour < 15:
+        frac = 0.33
+    elif hour < 19:
+        frac = 0.67
+    else:
+        frac = 1.0
+    step = int(target * frac)
+    return step, step + 1
 
 
 # 虚拟ip地址
