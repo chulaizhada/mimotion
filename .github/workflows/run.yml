@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 4 * * *"    # 北京时间 12:00
-    - cron: "0 10 * * *"   # 北京时间 18:00
-    - cron: "0 12 * * *"   # 北京时间 20:00
+    - cron: "0 8 * * *"   # 北京时间 16:00
+    - cron: "0 12 * * *"  # 北京时间 20:00
 
 jobs:
   build:
@@ -20,12 +20,12 @@ jobs:
         run: |
           sudo -E apt-get -qq update
           sudo -E apt-get install zsh -y
-          
+
       - name: 初始化Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.10"
-          
+
       - name: 开始
         env:
             CONFIG: ${{ secrets.CONFIG }}
